@@ -25,8 +25,10 @@ public class FTDISerialDevice extends UsbSerialDevice
     private static final int FTDI_SIO_SET_DATA = 4;
     private static final int FTDI_SIO_SET_LATENCY_TIMER = 9;
 
-    /** FTDI default is 16 ms; 1 ms is the minimum (AN232B-04). */
-    private static final int FTDI_LATENCY_TIMER_MS = 1;
+    /** FTDI latency default is 16 ms; 2 ms is now the recommended minimum */
+    /** https://ftdichip.com/document/programming-guides/ */
+    /** (D2XX Programmer's Guide v1.6 19-06-2025 Page 55). */
+    private static final int FTDI_LATENCY_TIMER_MS = 2;
 
     private static final int FTDI_REQTYPE_HOST2DEVICE = 0x40;
 
